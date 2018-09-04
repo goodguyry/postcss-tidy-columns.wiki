@@ -2,7 +2,7 @@
 
 Declaring `@tidy` atrules inside a rule block will scope those settings to that rule only. This means we can easily specify different grid specs across screen sizes. One side-effect of the scoping, though, is that `tidy-*` properties will need to be redeclared, or else the small-screen `calc()` functions will cascade through and space the columns incorrectly.
 
-> In each of these example, the `.container` element will span five columns on smaller screen, and on medium and larger screens will span four columns with a one-column left offset.
+> In each of these examples, the `.container` element will span five columns on smaller screen, and on medium and larger screens will span four columns with a one-column left offset.
 
 ### CSS (modern browsers)
 
