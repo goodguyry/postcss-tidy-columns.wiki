@@ -8,9 +8,11 @@ npm install postcss-tidy-columns
 
 ### Grid Setup
 
-Pass grid settings in JavaScript via the plugin options.
+Either pass grid settings in JavaScript via the plugin options or in your CSS/Sass file using custom `@tidy` at-rules.
 
 ```js
+/* postcss.config.js */
+
 const tidyColumns = require('postcss-tidy-columns');
 
 plugins: [
@@ -23,11 +25,11 @@ plugins: [
 ],
 ```
 
-Or pass settings in your CSS/Sass file (colons are optional)
-
 ```css
-@tidy columns 12,
-@tidy siteMax 90rem,
-@tidy gap 1.25rem,
-@tidy edge 1.5rem,
+/* index.css */
+
+@tidy columns 12;
+@tidy siteMax 90rem;
+@tidy gap 1.25rem;
+@tidy edge 1.5rem;
 ```
