@@ -2,7 +2,7 @@
 
 When using CSS Grid Layout, only the direct descendants of the grid container have access to the grid. As such, it can be complicated to maintain alignment with the outside grid items.
 
-> In the following example, the `.breakout` element spans three columns of the grid container's Grid Layout, and is moved one column to the left, but will maintain alignment with the outside grid items (effectively mimicking `grid-column: 2 / span 3`).
+> In the following example, the `.breakout` element spans three columns of the grid container's grid, and is moved one column to the left of its parent element, but will maintain alignment with the outside grid items (effectively mimicking `grid-column: 2 / span 3`).
 
 ```css
 @tidy columns 12;
