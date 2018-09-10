@@ -39,7 +39,7 @@ tidy-offset: 1;
 CSS Custom Properties are especially useful if you're needing to define multiple grid specs, or to easily override the option values, and are supported in `@tidy` rules with the following caveats:
 
 1. Due to the nature of CSS Custom Properties, particularly the inability to use them in media query parmeters, a CSS Custom Property used as the `@tidy site-max` value will throw an error.
-2. The `@tidy gap` custom property value must only contain its length, and not its boolean `addGap` portion of the [gap shorthand](../../#addgap).
+2. The `@tidy gap` custom property value must only contain its length, and not its boolean `addGap` portion of the [gap shorthand](../#addgap).
 
 > In this example, the grid specs for small screens differs from that of the larger screen grid. Also, the `.three-col` element's number of columns is different. See the [Scoped Settings](Scoped-Settings) page for more.
 
