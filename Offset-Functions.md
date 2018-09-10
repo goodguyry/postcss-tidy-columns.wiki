@@ -1,8 +1,8 @@
-# Using `tidy-offset()` functions
+## Using `tidy-offset()` functions
 
 The offset value is set in column/gap pairs. For instance, an offset value of `2` will be equal to two columns and two gaps.
 
-## Fluid vs. static values
+### Fluid vs. static values
 
 Unlike the `tidy-offset-[left|right]` _properties_, the `tidy-offset()` functions only output one value:
 * `tidy-offset()` outputs the fluid value
@@ -10,7 +10,7 @@ Unlike the `tidy-offset-[left|right]` _properties_, the `tidy-offset()` function
 
 Be sure to use the function most appropriate for your use-case.
 
-## Use-case: Tidy value will be overridden
+### Use-case: Tidy value will be overridden
 
 The `tidy-offset-[left|right]` properties output a media query, which can complicate things if you plan to override the offset value.
 
@@ -30,11 +30,11 @@ The `tidy-offset()` _functions_ output only the `calc()` value, which makes them
 }
 ```
 
-## Use-case: Use the Tidy offset value in non-margin properties
+### Use-case: Use the Tidy offset value in non-margin properties
 
 The `tidy-offset()` functions are great for use in margin, padding, or positioning properties to maintain alignment.
 
-The caveat being that, because the `tidy-offset()` functions only output the fluid value, it's necessary to declare the full-width offset value at the site's full-width.
+The caveat being that, because the `tidy-offset()` functions only output the fluid value, it's necessary to declare the static offset value at the site's full-width.
 
 > In the following example, the element will be positioned two column/gap pairs from the right edge, with padding equal to one column/gap pair.
 
@@ -55,9 +55,9 @@ The caveat being that, because the `tidy-offset()` functions only output the flu
 }
 ```
 
-## Use-case: Increase or decrease the offset value
+### Use-case: Increase or decrease the offset value
 
-Sometimes designers just do what they want, regardless of the grid specs they're using. In such cases, use the `tidy-offset()` funtion inside a `calc()` to increase or decrease the offset value.
+Sometimes designers just do what they want, regardless of the grid specs they're using. In such cases, use the `tidy-offset()` function inside a `calc()` function to increase or decrease the offset value.
 
 > In the following example, the offset value is increased by `2rem`.
 

@@ -1,4 +1,4 @@
-### Spanning or offsetting only a portion of a column
+### Spanning or offsetting by negative and/or fractional values
 
 All of the properties and functions provided by this plugin accept negative and decimal numbers.
 
@@ -27,7 +27,7 @@ tidy-offset-left: 1;
 and makes declaring a span with a left offset cleaner as well.
 
 ```css
-tidy-column: 1 /span 3;
+tidy-column: 1 / span 3;
 
 /* The above is identical to: */
 tidy-span: 3;
@@ -36,10 +36,10 @@ tidy-offset: 1;
 
 ## Using CSS Custom Properties (modern browsers)
 
-CSS Custom Properties are especially useful if you're needing to defined multiple grid specs, or to easily override the option values, and are supported in `@tidy` rules, with the following caveats:
+CSS Custom Properties are especially useful if you're needing to define multiple grid specs, or to easily override the option values, and are supported in `@tidy` rules with the following caveats:
 
 1. Due to the nature of CSS Custom Properties, particularly the inability to use them in media query parmeters, a CSS Custom Property used as the `@tidy site-max` value will throw an error.
-2. The `@tidy gap` custom property value must only contain its length, and not its boolean `addGap` portion of the [gap shorthand](#addgap).
+2. The `@tidy gap` custom property value must only contain its length, and not its boolean `addGap` portion of the [gap shorthand](../../#addgap).
 
 > In this example, the grid specs for small screens differs from that of the larger screen grid. Also, the `.three-col` element's number of columns is different. See the [Scoped Settings](Scoped-Settings) page for more.
 
