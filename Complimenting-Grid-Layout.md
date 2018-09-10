@@ -1,8 +1,8 @@
 ## Breaking out of a CSS Grid Layout child
 
-When using CSS Grid Layout, only the direct descendants of the grid container have access to the grid. As such, it can be complicated to maintain alignment when using a negative offset to break-out a grid item's child. Use a negative `tidy-offset` value to accomplish this.
+When using CSS Grid Layout, only the direct descendants of the grid container have access to the grid. As such, it can be complicated to maintain alignment with the outside grid items.
 
-> In the following example, the `.breakout` element is moved one column to the left, but will maintain alignment with the grid container (effectively mimicking `grid-column: 2 / span 3`).
+> In the following example, the `.breakout` element spans three columns of the grid container's Grid Layout, and is moved one column to the left, but will maintain alignment with the outside grid items (effectively mimicking `grid-column: 2 / span 3`).
 
 ```css
 @tidy columns 12;
