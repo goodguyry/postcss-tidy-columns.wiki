@@ -1,4 +1,4 @@
-### Spanning or offsetting by negative and/or fractional values
+## Spanning or offsetting by negative and/or fractional values
 
 All of the properties and functions provided by this plugin accept negative and decimal numbers.
 
