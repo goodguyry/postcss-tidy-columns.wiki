@@ -91,7 +91,7 @@ It's also arguably easier to read and follow:
 ```css
 .container {
 	width: tidy-span(4);
-	max-width: tidy-span-full(2);
+	max-width: tidy-span-full(4);
 	margin-left: tidy-offset(2);
 	padding: 0 tidy-offset(1);
 }
