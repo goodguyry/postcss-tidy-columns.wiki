@@ -18,7 +18,7 @@ The `tidy-offset()` _functions_ output only the `calc()` value, which makes them
 
 > In the following example, the container will be offset three column/gap pairs for small screens, with no offset for medium and larger screens. Using the `tidy-offset()` function means there will be no media query output to interfere with the cascade.
 
-```css
+```scss
 .container {
 	margin-left: tidy-offset(3);
 }
@@ -38,7 +38,7 @@ The caveat being that, because the `tidy-offset()` functions only output the flu
 
 > In the following example, the element will be positioned two column/gap pairs from the right edge, with padding equal to one column/gap pair.
 
-```css
+```scss
 .container {
 	padding: 0 tidy-offset(1);
 	position: absolute;
@@ -61,7 +61,7 @@ Sometimes designers just do what they want, regardless of the grid specs they're
 
 > In the following example, the offset value is increased by `2rem`.
 
-```css
+```scss
 .container {
 	margin-left: calc(tidy-offset(2) + 2rem);
 }

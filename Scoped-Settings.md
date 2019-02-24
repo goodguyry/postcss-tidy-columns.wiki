@@ -4,7 +4,7 @@ Declaring `@tidy` at-rules inside a rule block will scope those settings to that
 
 > In the following example, the site uses different grid specs for small screens than it does for larger screens. On small screens, the element will span eight columns and be offset by one column; on large screens, it will span four columns and maintain the one-column offset.
 
-```css
+```scss
 @tidy columns 12;
 @tidy gap 0.625rem;
 @tidy edge 0.625rem;

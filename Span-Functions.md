@@ -18,7 +18,7 @@ Sometimes designers just do what they want, regardless of the grid specs they're
 
 > In the following example, the span value is increased by `2rem`.
 
-```css
+```scss
 .container {
 	width: calc(tidy-span(2) + 2rem);
 	max-width: calc(tidy-span-full(2) + 2rem);

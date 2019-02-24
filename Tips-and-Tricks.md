@@ -4,7 +4,7 @@ All of the properties and functions provided by this plugin accept negative and 
 
 > In the following example, the element spans three and a half columns and has a negative offset of half a column.
 
-```css
+```scss
 .container {
 	tidy-span: 3.5;
 	tidy-offset: -0.5;
@@ -43,7 +43,7 @@ CSS Custom Properties are especially useful if you're needing to define multiple
 
 > In this example, the grid specs for small screens differs from that of the larger screen grid. Also, the `.three-col` element's number of columns is different. See the [Scoped Settings](Scoped-Settings) page for more.
 
-```css
+```scss
 :root {
 	--columns: 12;
 	--gap: 0.625rem;
@@ -88,7 +88,7 @@ Read more about these functions here:
 
 It's also arguably easier to read and follow:
 
-```css
+```scss
 .container {
 	width: tidy-span(4);
 	max-width: tidy-span-full(4);

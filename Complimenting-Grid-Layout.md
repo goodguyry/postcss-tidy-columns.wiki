@@ -4,7 +4,7 @@ When using CSS Grid Layout, only the direct descendants of the grid container ha
 
 > In the following example, the `.breakout` element spans three columns of the grid container's grid, and is moved one column to the left of its parent element, but will maintain alignment with the outside grid items (effectively mimicking `grid-column: 2 / span 3`).
 
-```css
+```scss
 @tidy columns 12;
 @tidy gap 1.25rem;
 @tidy edge 1rem;
@@ -36,7 +36,7 @@ Here's another thing CSS Grid Layout can't do.
 
 > In the following example, the element spans three and a half columns and is offset by one and a half columns.
 
-```css
+```scss
 .container {
 	tidy-span: 3.5;
 	tidy-offset: 1.5;
