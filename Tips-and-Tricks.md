@@ -11,29 +11,6 @@ All of the properties and functions provided by this plugin accept negative and 
 }
 ```
 
-## Omit the last value in shorthand properties
-
-If you don't need to declare a right offset, you can use both of the shorthand properties without their last value.
-
-This makes declaring a left offset much more succinct...
-
-```css
-tidy-offset: 1;
-
-/* The above is identical to: */
-tidy-offset-left: 1;
-```
-
-and makes declaring a span with a left offset cleaner as well.
-
-```css
-tidy-column: 1 / span 3;
-
-/* The above is identical to: */
-tidy-span: 3;
-tidy-offset: 1;
-```
-
 ## Using CSS Custom Properties (modern browsers)
 
 CSS Custom Properties are especially useful if you're needing to define multiple grid specs, or to easily override the option values, and are supported in `@tidy` rules with the following caveats:
