@@ -4,10 +4,21 @@ All of the properties and functions provided by this plugin accept negative and 
 
 > In the following example, the element spans three and a half columns and has a negative offset of half a column.
 
-```scss
+```css
 .container {
 	tidy-span: 3.5;
 	tidy-offset: -0.5;
+}
+```
+
+## Using option values in declarations
+
+Option values can be used in declarations by passing an option name to the `tidy-var()` function. Supported argument values are `siteMax`, `edge`, and `gap`.
+
+```css
+div {
+  width: calc(100vw - tidy-var(edge) * 2); /* width: calc(100vw - 1.25rem * 2) */
+  padding: 0 tidy-var(gap); /* padding: 0 1rem; */
 }
 ```
 
