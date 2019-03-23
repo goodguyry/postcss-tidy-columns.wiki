@@ -80,7 +80,7 @@ It's also arguably easier to read and follow:
 }
 ```
 
-## Omit the last value in shorthand properties
+## Omit the last value in shorthand properties (DEPRECATED)
 
 > This applies to version 0.3.4 and below.
 
