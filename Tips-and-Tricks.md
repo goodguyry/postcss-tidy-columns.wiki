@@ -1,3 +1,13 @@
+## Accounting for scrollbars in IE
+
+In order to make `vw` set the correct width in IE, you'll need to set scrollbars to autohide:
+
+```scss
+body {
+  -ms-overflow-style: -ms-autohiding-scrollbar;
+}
+```
+
 ## Spanning or offsetting by negative and/or fractional values
 
 All of the properties and functions provided by this plugin accept negative and decimal numbers.
@@ -6,8 +16,8 @@ All of the properties and functions provided by this plugin accept negative and 
 
 ```css
 .container {
-	tidy-span: 3.5;
-	tidy-offset: -0.5;
+  tidy-span: 3.5;
+  tidy-offset: -0.5;
 }
 ```
 
@@ -32,16 +42,16 @@ CSS Custom Properties are especially useful if you're needing to define multiple
 
 ```scss
 :root {
-	--columns: 12;
-	--gap: 0.625rem;
-	--edge: 0.625rem;
+  --columns: 12;
+  --gap: 0.625rem;
+  --edge: 0.625rem;
 }
 
 @media (min-width: 64rem) {
-	:root {
-		--gap: 1rem;
-		--edge: 1.25rem;
-	}
+  :root {
+    --gap: 1rem;
+    --edge: 1.25rem;
+  }
 }
 
 @tidy columns var(--columns);
@@ -50,18 +60,18 @@ CSS Custom Properties are especially useful if you're needing to define multiple
 @tidy site-max 75rem;
 
 .container {
-	tidy-span: 5;
+  tidy-span: 5;
 }
 
 @media (min-width: 64rem) {
-	.container {
-		tidy-column: 1 / span 4;
-	}
+  .container {
+    tidy-column: 1 / span 4;
+  }
 }
 
 .three-col {
-	--columns: 3;
-	tidy-span: 2;
+  --columns: 3;
+  tidy-span: 2;
 }
 ```
 
@@ -77,17 +87,17 @@ It's also arguably easier to read and follow:
 
 ```scss
 .container {
-	width: tidy-span(4);
-	max-width: tidy-span-full(4);
-	margin-left: tidy-offset(2);
-	padding: 0 tidy-offset(1);
+  width: tidy-span(4);
+  max-width: tidy-span-full(4);
+  margin-left: tidy-offset(2);
+  padding: 0 tidy-offset(1);
 }
 
 @media (min-width: 90rem) {
-	.container {
-		margin-left: tidy-offset-full(2);
-		padding: 0 tidy-offset-full(1);
-	}
+  .container {
+    margin-left: tidy-offset-full(2);
+    padding: 0 tidy-offset-full(1);
+  }
 }
 ```
 
