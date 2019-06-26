@@ -10,10 +10,10 @@ When using CSS Grid Layout, only the direct descendants of the grid container ha
 @tidy edge 1rem;
 
 .container {
-	display: grid;
-	grid-template-columns: repeat(12, 1fr);
-	grid-gap: 1.25rem;
-	width: calc(100vw - (1rem * 2));
+  display: grid;
+  grid-template-columns: repeat(tidy-var(columns), 1fr);
+  grid-gap: tidy-var(gap);
+  width: calc(100vw - (tidy-var(edge) * 2));
 }
 
 .grid-item {
@@ -21,12 +21,12 @@ When using CSS Grid Layout, only the direct descendants of the grid container ha
 }
 
 .grid-item .breakout {
-	/*
-	 * This could also be written as: 
-	 * tidy-column: -1 / span 3; 
-	 */
-	tidy-span: 3;
-	tidy-offset-left: -1;
+  /*
+   * This could also be written as: 
+   * tidy-column: -1 / span 3; 
+   */
+  tidy-span: 3;
+  tidy-offset-left: -1;
 }
 ```
 
@@ -38,7 +38,7 @@ Here's another thing CSS Grid Layout can't do.
 
 ```scss
 .container {
-	tidy-span: 3.5;
-	tidy-offset: 1.5;
+  tidy-span: 3.5;
+  tidy-offset: 1.5;
 }
 ```

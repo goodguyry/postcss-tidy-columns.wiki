@@ -14,10 +14,10 @@ All of the properties and functions provided by this plugin accept negative and 
 
 > In the following example, the element spans three and a half columns and has a negative offset of half a column.
 
-```css
+```scss
 .container {
   tidy-span: 3.5;
-  tidy-offset: -0.5;
+  tidy-offset-left: -0.5;
 }
 ```
 

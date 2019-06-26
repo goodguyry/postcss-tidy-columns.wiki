@@ -1,30 +1,35 @@
 ## Container w/ Bleed
-Used to ensure a `background-color` extends to the edges of an element.
+Used to ensure a `background-color` extends to the edges of an element by adding in the `edge` value on each side, then replacing them with padding.
+
+> In this example, the container should be 10 columns wide, with a background color that should bleed to the edge of the container.
 
 ```css
-/* Assumes an `edge` value of 1.25rem */
 .container-with-bleed {
-	margin-right: auto;
-	margin-left: auto;
-	/* Extend the `span` values by 2x the `edge` value */
-	width: calc(tidy-span(10) + 1.25rem * 2);
-	max-width: calc(tidy-span-full(10) + 1.25rem * 2);
-	/* Use padding to bring the inner width back to alignment with the grid */
-	padding-left: 1.25rem;
-	padding-right: 1.25rem;
+  margin-right: auto;
+  margin-left: auto;
+  /* Extend the `span` values by 2x the `edge` value */
+  width: calc(tidy-span(10) + tidy-var(edge) * 2);
+  max-width: calc(tidy-span-full(10) + tidy-var(edge) * 2);
+  /* Use padding to bring the inner width back to alignment with the grid */
+  padding-left: tidy-var(edge);
+  padding-right: tidy-var(edge);
 }
 ```
 
 ## Full-width Container
 Creates a fluid, full-width container.
 
-```css
-/* Assumes `columns` value of 12 */
+```scss
 .container {
-	margin-right: auto;
-	margin-left: auto;
-	width: tidy-span(12);
-	max-width: tidy-span-full(12);
+  margin-right: auto;
+  margin-left: auto;
+  tidy-span: tidy-var(columns);
+}
+
+@media (min-width: 1024px) {
+  .container {
+    tidy-span: tidy-var(columns);
+  }
 }
 ```
 
@@ -41,29 +46,29 @@ Creates a fluid, full-width container.
 @tdy site-max 80rem;
 
 .content {
-	margin-left: auto;
-	margin-right: auto;
-	width: calc(100vw - 1.25rem * 2);
+  margin-left: auto;
+  margin-right: auto;
+  width: calc(100vw - tidy-var(edge) * 2);
 }
 
 @media (min-width: 1024px) {
-	.content {
-		tidy-span: 6;
-		tidy-offset-left: 4;
-	}
+  .content {
+    tidy-span: 6;
+    tidy-offset-left: 4;
+  }
 }
 
 .img {
-	position: relative;
-	width: 100vw;
-	margin-left: -1.25rem /* edge value */
+  position: relative;
+  width: 100vw;
+  margin-left: -tidy-var(edge) /* negated edge value */
 }
 
 @media (min-width: 64rem) {
-	img {
-		/* pull it to the left 4 columns + the `edge` value */
-		margin-left: calc(tidy-offset(-4) - 1.25rem);
-		max-width: calc(tidy-span-full(12) + 1.25rem * 2);
-	}
+  img {
+    /* pull it to the left 4 columns + the `edge` value */
+    margin-left: calc(tidy-offset(-4) - tidy-var(edge));
+    max-width: calc(tidy-span-full(12) + tidy-var(edge) * 2);
+  }
 }
 ```
