@@ -23,7 +23,7 @@ All of the properties and functions provided by this plugin accept negative and 
 
 ## Using option values in declarations
 
-Option values can be used in declarations by passing an option name to the `tidy-var()` function. Supported argument values are `siteMax`, `edge`, and `gap`.
+Configuration values can be used in declarations by passing an option name to the `tidy-var()` function.
 
 ```css
 div {

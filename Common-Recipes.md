@@ -3,8 +3,9 @@ Used to ensure a `background-color` extends to the edges of an element by adding
 
 > In this example, the container should be 10 columns wide, with a background color that should bleed to the edge of the container.
 
-```css
+```scss
 .container-with-bleed {
+  box-sizing: border-box;
   margin-right: auto;
   margin-left: auto;
   /* Extend the `span` values by 2x the `edge` value */
@@ -39,7 +40,7 @@ Creates a fluid, full-width container.
 >
 > The image is given a negative left-offset to pull it out of its container, with the `edge` value added in order to align properly with the edge of the site. The image's max-width is also increased by the 2x the edge value to keep it full-bleed.
 
-```css
+```scss
 @tidy columns 12;
 @tidy gap 1rem;
 @tidy edge 1.25rem;
