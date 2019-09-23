@@ -1,5 +1,5 @@
-## Container w/ Bleed
-Used to ensure a `background-color` extends to the edges of an element by adding in the `edge` value on each side, then replacing them with padding.
+## Use-Case: Container w/ Background Color
+Extends the width of a container by adding in the `edge` value on each side, then replacing them with padding.
 
 > In this example, the container should be 10 columns wide, with a background color that should bleed to the edge of the container.
 
@@ -8,7 +8,7 @@ Used to ensure a `background-color` extends to the edges of an element by adding
   box-sizing: border-box;
   margin-right: auto;
   margin-left: auto;
-  /* Extend the `span` values by 2x the `edge` value */
+  /* Add the edges back, multiplied by 2x to account for both sides */
   width: calc(tidy-span(10) + tidy-var(edge) * 2);
   max-width: calc(tidy-span-full(10) + tidy-var(edge) * 2);
   /* Use padding to bring the inner width back to alignment with the grid */
@@ -24,13 +24,7 @@ Creates a fluid, full-width container.
 .container {
   margin-right: auto;
   margin-left: auto;
-  tidy-span: tidy-var(columns);
-}
-
-@media (min-width: 1024px) {
-  .container {
-    tidy-span: tidy-var(columns);
-  }
+  tidy-span: tidy-var(columns) !tidy;
 }
 ```
 

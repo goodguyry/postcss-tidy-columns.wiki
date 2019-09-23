@@ -1,9 +1,25 @@
+## Accounting for scrollbars in IE
+
+In order to make `vw` set the correct width in IE, you'll need to set scrollbars to autohide:
+
+```scss
+body {
+  -ms-overflow-style: -ms-autohiding-scrollbar;
+}
+```
+
 ## Spec changes
 If the grid spec changes between small and large screens
 * Either:
   1. Use a breakpoint configuration and set the `siteMax` in the large breakpoint
   2. Use the `tidy-span` and `tidy-offset` _functions_ for smaller screens
-* If the same layout/width is used for both small and large screens, be sure to redeclare the values using `tidy-span` and `tidy-offset-*` _properties_ in the breakpoint at which the grid spec changes
+
+If the same width or offset is used across configured breakpoints
+* Either:
+  1. Append the declaration with `!tidy`
+  2. Redeclare the values in the breakpoint at which the grid spec changes
+
+**Note**: When compiling from Sass, you're required to escape the `!` in the `!tidy` rule: `\!tidy`
 
 See the [Scoped-Settings](Scoped-Settings) page for more.
 

@@ -8,11 +8,11 @@ Unlike the `tidy-offset-[left|right]` _properties_, the `tidy-offset()` function
 * `tidy-offset()` outputs the fluid value
 * `tidy-offset-full()` outputs the static value
 
-Be sure to use the function most appropriate for your use-case.
+Be sure to use the function most appropriate for your use-case. Typically, this means using `tidy-offset-full()` for the breakpoint at which the site becomes static width.
 
 ### Use-case: Tidy value will be overridden
 
-The `tidy-offset-[left|right]` properties output a media query, which can complicate things if you plan to override the offset value.
+The `tidy-offset-[left|right]` _properties_ output a media query, which can complicate things if you plan to override the offset value.
 
 The `tidy-offset()` _functions_ output only the `calc()` value, which makes them useful for values you need to later override.
 

@@ -1,13 +1,3 @@
-## Accounting for scrollbars in IE
-
-In order to make `vw` set the correct width in IE, you'll need to set scrollbars to autohide:
-
-```scss
-body {
-  -ms-overflow-style: -ms-autohiding-scrollbar;
-}
-```
-
 ## Spanning or offsetting by negative and/or fractional values
 
 All of the properties and functions provided by this plugin accept negative and decimal numbers.
@@ -99,29 +89,4 @@ It's also arguably easier to read and follow:
     padding: 0 tidy-offset-full(1);
   }
 }
-```
-
-## Omit the last value in shorthand properties (DEPRECATED)
-
-> This applies to version 0.3.4 and below.
-
-If you don't need to declare a right offset, you can use both of the shorthand properties without their last value.
-
-This makes declaring a left offset much more succinct...
-
-```scss
-tidy-offset: 1;
-
-/* The above is identical to: */
-tidy-offset-left: 1;
-```
-
-and makes declaring a span with a left offset cleaner as well.
-
-```scss
-tidy-column: 1 / span 3;
-
-/* The above is identical to: */
-tidy-span: 3;
-tidy-offset: 1;
 ```
