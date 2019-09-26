@@ -133,6 +133,8 @@ The caveat being that, because the `tidy-offset()` functions only output the flu
 }
 ```
 
+**Note**: When compiling from Sass, you're required to escape the `!` in the `!tidy` rule: `\!tidy`
+
 ### Increase or decrease the tidy-columns value
 
 Use the `tidy-offset()` function inside a `calc()` function to increase or decrease the offset value.
