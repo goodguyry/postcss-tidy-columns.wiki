@@ -15,7 +15,7 @@ body {
 
 ## Handling Declarations Across Specs
 
-If the same width or offset is used across configured breakpoints, either:
+If the same span or offset is used across configured breakpoints, either:
 1. Append the declaration with `!tidy`
 2. Redeclare the values in a media query for the breakpoint at which the columns spec changes
 

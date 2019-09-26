@@ -1,13 +1,14 @@
-- Prevent Unwanted Media Queries
-- Using CSS Custom Properties
-- Control Output with Tidy Functions
-- Redeclare Declarations Across Specs with !tidy
+- [Prevent Unwanted Media Queries](#prevent-unwanted-media-queries)
+- [Using CSS Custom Properties (Modern Browsers)](#using-css-custom-properties-modern-browsers)
+- [Control Output with Tidy Functions](#control-output-with-tidy-functions)
+- [Redeclare Declarations Across Specs with !tidy](#redeclare-declarations-across-specs-with-tidy)
+- [Spanning or Offsetting By Negative and/or Fractional Values](#spanning-or-offsetting-by-negative-andor-fractional-values)
 
-### Prevent Unwanted Media Queries
+## Prevent Unwanted Media Queries
 
 The `tidy-offset-[left|right]` properties output a media query, which can complicate things if you plan to override the offset value.
 
-One option is to only declare the `siteMax` within the `breakpoints` object.
+**Option 1:** Declare the `siteMax` within the `breakpoints` object.
 
 ```javascript
 tidyColumns({
@@ -25,7 +26,7 @@ tidyColumns({
 });
 ```
 
-Another option is to use the `tidy-offset()` _functions_, which output only the `calc()` value. This makes them great for values you need to later override.
+**Option 1:** Use the `tidy-offset()` _function_ for the initial declaration, which outputs only the `calc()` value.
 
 ```scss
 .container {
@@ -39,23 +40,25 @@ Another option is to use the `tidy-offset()` _functions_, which output only the 
 }
 ```
 
-## Using CSS Custom Properties (modern browsers)
+## Using CSS Custom Properties (Modern Browsers)
 
-CSS Custom Properties are especially useful if you're needing to define multiple grid specs, or to easily override the option values, and are supported in `@tidy` rules with the following caveats:
+CSS Custom Properties are especially useful if you're needing to define multiple columns specs, or to easily override the option values, and are supported in `@tidy` rules with the following caveat:
 
-1. Due to the nature of CSS Custom Properties, particularly the inability to use them in media query parmeters, a CSS Custom Property used as the `@tidy site-max` value will throw an error.
+> Due to the nature of CSS Custom Properties, particularly the inability to use them in media query parmeters, a CSS Custom Property used as the `site-max` value will throw an error.
 
-> In this example, the grid specs for small screens differs from that of the larger screen grid. Also, the `.three-col` element's number of columns is different. See the [Scoped Settings](Scoped-Settings) page for more.
+Using CSS Custom Properties for configuration values negates the need to define any `breakpoints` configuration.
 
 ```scss
 :root {
-  --columns: 12;
+  --columns: 8;
   --gap: 0.625rem;
-  --edge: 0.625rem;
+  --edge: 0.75rem;
 }
 
 @media (min-width: 64rem) {
+
   :root {
+    --columns: 12;
     --gap: 1rem;
     --edge: 1.25rem;
   }
@@ -65,30 +68,11 @@ CSS Custom Properties are especially useful if you're needing to define multiple
 @tidy gap var(--gap);
 @tidy edge var(--edge);
 @tidy site-max 75rem;
-
-.container {
-  tidy-span: 5;
-}
-
-@media (min-width: 64rem) {
-  .container {
-    tidy-column: 1 / span 4;
-  }
-}
-
-.three-col {
-  --columns: 3;
-  tidy-span: 2;
-}
 ```
 
 ## Control Output with Tidy Functions
 
 In order to maintain complete control, use only the offset and span _functions_. They can be used in any property you see fit, and won't output anything unexpected, like additional properties and media queries.
-
-Read more about these functions here:
-* [Span Functions](Span-Functions)
-* [Offset Functions](Offset-Functions)
 
 It's also arguably easier to read and follow:
 
@@ -110,28 +94,21 @@ It's also arguably easier to read and follow:
 
 ## Redeclare Declarations Across Specs with !tidy
 
-## Spanning or offsetting by negative and/or fractional values
+If the same span or offset is used across configured breakpoints, the declaration must be redeclared within a media query for the breakpoint at which the columns spec changes. This is to ensure the ouput `calc()` function is using the correct option values.
+
+However, rather than manually redeclaring the declaration, appending the declaration with `!tidy` will tell Tidy Columns to redeclare it for you.
+
+**Note**: When compiling from Sass, you're required to escape the `!` in the `!tidy` rule: `\!tidy`
+
+## Spanning or Offsetting By Negative and/or Fractional Values
+
+Here's another thing CSS Grid Layout can't do.
 
 All of the properties and functions provided by this plugin accept negative and decimal numbers.
-
-> In the following example, the element spans three and a half columns and has a negative offset of half a column.
 
 ```scss
 .container {
   tidy-span: 3.5;
   tidy-offset-left: -0.5;
-}
-```
-
-## Spanning or offsetting only a portion of a column
-
-Here's another thing CSS Grid Layout can't do.
-
-> In the following example, the element spans three and a half columns and is offset by one and a half columns.
-
-```scss
-.container {
-  tidy-span: 3.5;
-  tidy-offset: 1.5;
 }
 ```
