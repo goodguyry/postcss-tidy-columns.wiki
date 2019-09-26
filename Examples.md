@@ -1,14 +1,13 @@
-- Common Recipes
-  - Full-width Container
-  - Container w/ Bleed
-  - Full-width Image
-  - Break Out of CSS Grid
-- Advanced Usage
-  - Use the tidy-offset value in non-margin properties
-  - Increase or decrease the tidy-columns value
-  - Scope Settings to a Rule
-  - Use Configuration Values in Declarations
-
+- [Common Recipes](#common-recipes)
+  - [Full-width Container](#full-width-container)
+  - [Container w/ Bleed](#container-w-bleed)
+  - [Full-width Image](#full-width-image)
+  - [Break Out of CSS Grid](#break-out-of-css-grid)
+- [Advanced Usage](#advanced-usage)
+  - [Use the tidy-offset value in non-margin properties](#use-the-tidy-offset-value-in-non-margin-properties)
+  - [Increase or decrease the tidy-columns value](#increase-or-decrease-the-tidy-columns-value)
+  - [Scope Settings to a Rule](#scope-settings-to-a-rule)
+  - [Use Configuration Values in Declarations](#use-configuration-values-in-declarations)
 
 ## Common Recipes
 
