@@ -64,7 +64,7 @@ Extends the width of a container by adding in the `edge` value on each side, the
   }
 
   img {
-    /* Pull it to the left 4 columns + the edge value */
+    /* Pull it to the left 4 columns (equal to tidy-offset-left above) + the edge value */
     margin-left: calc(tidy-offset(-4) - tidy-var(edge));
     /* Set the max-width to the site + edges */
     max-width: calc(tidy-span-full(tidy-var(columns)) + tidy-var(edge) * 2);
@@ -76,7 +76,7 @@ Extends the width of a container by adding in the `edge` value on each side, the
 
 When using CSS Grid Layout, only the direct descendants of the grid container have access to the grid. As such, it can be complicated to maintain alignment with the outside grid items.
 
-> In the following example, the `.breakout` element spans three columns of the grid container's grid, and is moved one column to the left of its parent element, but will maintain alignment with the outside grid items (effectively mimicking `grid-column: 2 / span 3`).
+> In the following example, the `.breakout` element spans three columns of the grid container's grid, and is moved one column to the left of its parent element.
 
 ```scss
 .container {
@@ -139,7 +139,7 @@ Use the `tidy-offset()` function inside a `calc()` function to increase or decre
 
 ```scss
 .container {
-  margin-left: calc(tidy-offset(2) + 2rem) !tidy;
+  margin-left: calc(tidy-offset(2) + 2rem);
 }
 ```
 
