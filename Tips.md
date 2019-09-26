@@ -1,26 +1,6 @@
-## Spanning or offsetting by negative and/or fractional values
-
-All of the properties and functions provided by this plugin accept negative and decimal numbers.
-
-> In the following example, the element spans three and a half columns and has a negative offset of half a column.
-
-```scss
-.container {
-  tidy-span: 3.5;
-  tidy-offset-left: -0.5;
-}
-```
-
-## Using option values in declarations
-
-Configuration values can be used in declarations by passing an option name to the `tidy-var()` function.
-
-```css
-div {
-  width: calc(100vw - tidy-var(edge) * 2); /* width: calc(100vw - 1.25rem * 2) */
-  padding: 0 tidy-var(gap); /* padding: 0 1rem; */
-}
-```
+- Using CSS Custom Properties
+- Control Output with Tidy Functions
+- Redeclare Declarations Across Specs with !tidy
 
 ## Using CSS Custom Properties (modern browsers)
 
@@ -65,7 +45,7 @@ CSS Custom Properties are especially useful if you're needing to define multiple
 }
 ```
 
-## Maintain total control over the output values
+## Control Output with Tidy Functions
 
 In order to maintain complete control, use only the offset and span _functions_. They can be used in any property you see fit, and won't output anything unexpected, like additional properties and media queries.
 
@@ -88,5 +68,33 @@ It's also arguably easier to read and follow:
     margin-left: tidy-offset-full(2);
     padding: 0 tidy-offset-full(1);
   }
+}
+```
+
+## Redeclare Declarations Across Specs with !tidy
+
+## Spanning or offsetting by negative and/or fractional values
+
+All of the properties and functions provided by this plugin accept negative and decimal numbers.
+
+> In the following example, the element spans three and a half columns and has a negative offset of half a column.
+
+```scss
+.container {
+  tidy-span: 3.5;
+  tidy-offset-left: -0.5;
+}
+```
+
+## Spanning or offsetting only a portion of a column
+
+Here's another thing CSS Grid Layout can't do.
+
+> In the following example, the element spans three and a half columns and is offset by one and a half columns.
+
+```scss
+.container {
+  tidy-span: 3.5;
+  tidy-offset: 1.5;
 }
 ```
