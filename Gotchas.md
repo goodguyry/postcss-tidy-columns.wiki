@@ -29,6 +29,10 @@ If the same width or offset is used across configured breakpoints
 
 See the [Scoped-Settings](Scoped-Settings) page for more.
 
+## Compiling from Sass
+
+Escape `\!tidy`
+
 ### Breakpoints Caveats
 
 - Each `breakpoints` key must be based on a `min-width` breakpoint.
