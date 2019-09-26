@@ -4,7 +4,6 @@
   - Full-width Image
   - Break Out of CSS Grid
 - Advanced Usage
-  - Prevent Unwanted Media Queries
   - Use the tidy-offset value in non-margin properties
   - Increase or decrease the tidy-columns value
   - Scope Settings to a Rule
@@ -103,42 +102,6 @@ When using CSS Grid Layout, only the direct descendants of the grid container ha
 ```
 
 ## Advanced Usage
-
-### Prevent Unwanted Media Queries
-
-The `tidy-offset-[left|right]` properties output a media query, which can complicate things if you plan to override the offset value.
-
-One option is to only declare the `siteMax` within the `breakpoints` object.
-
-```javascript
-tidyColumns({
-  columns: 8,
-  gap: '0.625rem',
-  edge: '1.25rem',
-  breakpoints: {
-    '64rem': {
-      columns: 12,
-      siteMax: '90rem',
-      gap: '1.25rem',
-      edge: '1.5rem',
-    },
-  },
-});
-```
-
-Another option is to use the `tidy-offset()` _functions_, which output only the `calc()` value. This makes them great for values you need to later override.
-
-```scss
-.container {
-  margin-left: tidy-offset(3);
-}
-
-@media (min-width: 64rem) {
-  .container {
-    margin-left: 0;
-  }
-}
-```
 
 ### Use the tidy-offset value in non-margin properties
 
