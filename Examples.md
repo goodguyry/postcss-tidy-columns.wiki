@@ -1,104 +1,13 @@
-- [Common Recipes](#common-recipes)
-  - [Full-width Container](#full-width-container)
-  - [Container w/ Bleed](#container-w-bleed)
-  - [Full-width Image](#full-width-image)
-  - [Break Out of CSS Grid](#break-out-of-css-grid)
 - [Advanced Usage](#advanced-usage)
   - [Use the tidy-offset value in non-margin properties](#use-the-tidy-offset-value-in-non-margin-properties)
   - [Increase or decrease the tidy-columns value](#increase-or-decrease-the-tidy-columns-value)
   - [Scope Settings to a Rule](#scope-settings-to-a-rule)
   - [Use Configuration Values in Declarations](#use-configuration-values-in-declarations)
-
-## Common Recipes
-
-### Full-width Container
-Creates a fluid, full-width container.
-
-```scss
-.container {
-  margin-right: auto;
-  margin-left: auto;
-  tidy-span: tidy-var(columns) !tidy;
-}
-```
-
-### Container w/ Background Bleed
-Extends the width of a container by adding in the `edge` value on each side, then replacing them with padding.
-
-```scss
-.container-with-bleed {
-  box-sizing: border-box;
-  margin-right: auto;
-  margin-left: auto;
-  /* Add the edges back, multiplied by 2x to account for both sides */
-  width: calc(tidy-span(10) + tidy-var(edge) * 2);
-  max-width: calc(tidy-span-full(10) + tidy-var(edge) * 2);
-  /* Use padding to bring the inner width back to alignment with the grid */
-  padding-left: tidy-var(edge);
-  padding-right: tidy-var(edge);
-}
-```
-
-### Full-width image
-
-> The image is given a negative left-offset to pull it out of its container, with the `edge` value added in order to align properly with the edge of the site. The image's max-width is also increased by the 2x the edge value to keep it full-bleed.
-
-```scss
-.content {
-  margin-left: auto;
-  margin-right: auto;
-  width: tidy-span(tidy-var(columns));
-}
-
-.img {
-  position: relative;
-  width: 100vw;
-  margin-left: -tidy-var(edge) /* negated edge value */
-}
-
-@media (min-width: 64rem) {
-
-  .content {
-    tidy-span: 6;
-    tidy-offset-left: 4;
-  }
-
-  img {
-    /* Pull it to the left 4 columns (equal to tidy-offset-left above) + the edge value */
-    margin-left: calc(tidy-offset(-4) - tidy-var(edge));
-    /* Set the max-width to the site + edges */
-    max-width: calc(tidy-span-full(tidy-var(columns)) + tidy-var(edge) * 2);
-  }
-}
-```
-
-### Breaking out of a CSS Grid Layout child
-
-When using CSS Grid Layout, only the direct descendants of the grid container have access to the grid. As such, it can be complicated to maintain alignment with the outside grid items.
-
-> In the following example, the `.breakout` element spans three columns of the grid container's grid, and is moved one column to the left of its parent element.
-
-```scss
-.container {
-  display: grid;
-  grid-template-columns: repeat(tidy-var(columns), 1fr);
-  grid-gap: tidy-var(gap);
-  width: calc(100vw - (tidy-var(edge) * 2));
-}
-
-.grid-item {
-  grid-column: 3 / span 6;
-}
-
-.grid-item .breakout {
-  /*
-   * This could also be written as: 
-   * tidy-column: -1 / span 3; 
-   */
-  tidy-span: 3;
-  tidy-offset-left: -1;
-}
-```
+- [Common Recipes](#common-recipes)
+  - [Full-width Container](#full-width-container)
+  - [Container w/ Bleed](#container-w-bleed)
+  - [Full-width Image](#full-width-image)
+  - [Break Out of CSS Grid](#break-out-of-css-grid)
 
 ## Advanced Usage
 
@@ -147,7 +56,7 @@ Use the `tidy-offset()` function inside a `calc()` function to increase or decre
 
 ### Scope Settings to a Rule
 
-Declaring `@tidy` at-rules inside a rule block will scope those settings to that rule only.
+Declaring `@tidy` options inside a rule block will scope those settings to that rule only.
 
 ```scss
 
@@ -171,9 +80,99 @@ Declaring `@tidy` at-rules inside a rule block will scope those settings to that
 
 Configuration values can be used in declarations by passing an option name to the `tidy-var()` function.
 
-```css
+```scss
 div {
-  width: calc(100vw - tidy-var(edge) * 2); /* width: calc(100vw - 1.25rem * 2) */
   padding: 0 tidy-var(gap); /* padding: 0 1rem; */
+  tidy-span: tidy-var(columns); /* span all columns */
+}
+```
+
+## Common Recipes
+
+### Full-width Container
+Creates a fluid, full-width container.
+
+```scss
+.container {
+  margin-right: auto;
+  margin-left: auto;
+  tidy-span: tidy-var(columns) !tidy;
+}
+```
+
+### Container w/ Background Bleed
+Extends the width of a container by adding in the `edge` value on each side, then replacing them with padding.
+
+```scss
+.container-with-bleed {
+  box-sizing: border-box;
+  margin-right: auto;
+  margin-left: auto;
+  /* Add the edges back, multiplied by 2x to account for both sides */
+  width: calc(tidy-span(10) + tidy-var(edge) * 2) !tidy;
+  /* Use padding to bring the inner width back to alignment with the columns */
+  padding-left: tidy-var(edge);
+  padding-right: tidy-var(edge);
+}
+```
+
+### Full-width image
+
+The image is given a negative left-offset to pull it out of its container, with the `edge` value added in order to align properly with the edge of the browser. The image's max-width is also increased by the 2x the edge value to keep it full-bleed.
+
+```scss
+.content {
+  margin-left: auto;
+  margin-right: auto;
+  width: tidy-span(tidy-var(columns));
+}
+
+.img {
+  position: relative;
+  width: 100vw;
+  margin-left: -tidy-var(edge); /* negated edge value */
+}
+
+@media (min-width: 64rem) {
+
+  .content {
+    tidy-span: 6;
+    tidy-offset-left: 4;
+  }
+
+  img {
+    /* Pull it to the left 4 columns (equal to tidy-offset-left above) + the edge value */
+    margin-left: calc(tidy-offset(-4) - tidy-var(edge));
+    /* Set the max-width to the site + edges */
+    max-width: calc(tidy-span-full(tidy-var(columns)) + tidy-var(edge) * 2);
+  }
+}
+```
+
+### Breaking out of a CSS Grid Layout child
+
+When using CSS Grid Layout, only the direct descendants of the grid container have access to the grid. As such, it can be complicated to maintain alignment with the outside grid items.
+
+> In the following example, the `.breakout` element spans three columns of the grid container's grid, and is moved one column to the left of its parent element.
+
+```scss
+.container {
+  display: grid;
+  grid-template-columns: repeat(tidy-var(columns), 1fr);
+  grid-gap: tidy-var(gap);
+  width: calc(100vw - (tidy-var(edge) * 2));
+}
+
+.grid-item {
+  grid-column: 3 / span 6;
+}
+
+.grid-item .breakout {
+  /*
+   * This could also be written as: 
+   * tidy-column: -1 / span 3; 
+   */
+  tidy-span: 3;
+  tidy-offset-left: -1;
 }
 ```

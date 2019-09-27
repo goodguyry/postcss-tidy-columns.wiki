@@ -27,7 +27,7 @@ If the same span or offset is used across configured breakpoints, either:
 - The `breakpoints` keys must all use the same units.
 - The media query declarations in the CSS must use the same units as those declared in `breakpoints`.
 - If there is more than one match from the CSS, the plugin will fall back to the root options.
-  - For example, in the above configuration, a media query with `(min-width: 48rem) and (max-width: 90rem)` would match two breakpoint configs and thus use neither.
+  - For example, if a media query were to match two breakpoint configurations, it would use neither rather than trying to choose.
 
 ### Offsetting an `nth-child`
 

@@ -1,14 +1,41 @@
+- [Redeclare Declarations Across Specs with !tidy](#redeclare-declarations-across-specs-with-tidy)
+- [Use Negative and/or Fractional Values](#use-negative-andor-fractional-values)
 - [Prevent Unwanted Media Queries](#prevent-unwanted-media-queries)
 - [Using CSS Custom Properties (Modern Browsers)](#using-css-custom-properties-modern-browsers)
 - [Control Output with Tidy Functions](#control-output-with-tidy-functions)
-- [Redeclare Declarations Across Specs with !tidy](#redeclare-declarations-across-specs-with-tidy)
-- [Spanning or Offsetting By Negative and/or Fractional Values](#spanning-or-offsetting-by-negative-andor-fractional-values)
+
+## Redeclare Declarations Across Specs with `!tidy`
+
+If the same span or offset is used across configured breakpoints, the declaration must be redeclared within a media query for the breakpoint at which the columns spec changes. This is to ensure the ouput `calc()` function is using the correct option values.
+
+However, rather than manually redeclaring the declaration, appending the declaration with `!tidy` will tell Tidy Columns to redeclare it for you.
+
+**Note**: When compiling from Sass, you're required to escape the `!` in the `!tidy` rule: `\!tidy`
+
+## Use Negative and/or Fractional Values
+
+All of the span and offset properties and functions provided by this plugin accept negative and decimal numbers.
+
+```scss
+.container {
+  tidy-span: 3.5;
+  tidy-offset-left: -0.5;
+}
+```
+
+You can negate a `tidy-var()` value by prepending the property with a `-`.
+
+```scss
+span {
+  margin-left: -tidy-var(gap);
+}
+```
 
 ## Prevent Unwanted Media Queries
 
 The `tidy-offset-[left|right]` properties output a media query, which can complicate things if you plan to override the offset value.
 
-**Option 1:** Declare the `siteMax` within the `breakpoints` object.
+**Option 1:** Declare the `siteMax` within the `breakpoints` object. 
 
 ```javascript
 tidyColumns({
@@ -18,6 +45,11 @@ tidyColumns({
   breakpoints: {
     '64rem': {
       columns: 12,
+      /* 
+       * The plugin will only use this configuratin's `siteMax` option if a 
+       * given CSS rule is within a media query that is equal or greater than 
+       * the parent object's `breakpoints` key (min-width: 64rem)
+       */
       siteMax: '90rem',
       gap: '1.25rem',
       edge: '1.5rem',
@@ -89,26 +121,5 @@ It's also arguably easier to read and follow:
     margin-left: tidy-offset-full(2);
     padding: 0 tidy-offset-full(1);
   }
-}
-```
-
-## Redeclare Declarations Across Specs with !tidy
-
-If the same span or offset is used across configured breakpoints, the declaration must be redeclared within a media query for the breakpoint at which the columns spec changes. This is to ensure the ouput `calc()` function is using the correct option values.
-
-However, rather than manually redeclaring the declaration, appending the declaration with `!tidy` will tell Tidy Columns to redeclare it for you.
-
-**Note**: When compiling from Sass, you're required to escape the `!` in the `!tidy` rule: `\!tidy`
-
-## Spanning or Offsetting By Negative and/or Fractional Values
-
-Here's another thing CSS Grid Layout can't do.
-
-All of the properties and functions provided by this plugin accept negative and decimal numbers.
-
-```scss
-.container {
-  tidy-span: 3.5;
-  tidy-offset-left: -0.5;
 }
 ```
