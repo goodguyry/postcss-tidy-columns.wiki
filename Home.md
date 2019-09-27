@@ -12,7 +12,7 @@ npm install postcss-tidy-columns
 
 There are two ways to define the Tidy grid values:
 
-Either pass grid settings in JavaScript via the plugin options\*...
+**Option 1.** Pass grid settings in JavaScript via the plugin options
 
 ```js
 /* postcss.config.js */
@@ -33,11 +33,12 @@ plugins: [
       },
     },
   }),
-],
+];
 ```
-or via `@tidy` rules in your CSS/Sass file.
 
-```css
+**Option 2.** Declare `@tidy` rules in your CSS/Sass file.
+
+```scss
 /* index.css */
 
 @tidy columns 12;
@@ -46,7 +47,7 @@ or via `@tidy` rules in your CSS/Sass file.
 @tidy edge 1.5rem;
 ```
 
-\***Note** that passing JS values directly to the plugin allows for declaring 
+**Note**: Passing JS values directly to the plugin allows for declaring 
 breakpoint configurations.
 
 #### Finding the config values
