@@ -48,3 +48,13 @@ Offsetting an element other than the first in the row requires the previous sibl
 }
 ```
 
+### Using a CSS Custom Property as a tidy-* property value
+
+don't do this. it won't work. sorry.
+
+```scss
+div {
+  --span-value: 3;
+  tidy-span: var(--span-value); // This won't work.
+}
+```
