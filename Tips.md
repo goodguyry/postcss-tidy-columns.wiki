@@ -31,6 +31,20 @@ span {
 }
 ```
 
+If your configuration values are held in CSS Custom Properties, you'll need to wrap the `tidy-var()` function in a `calc()` function.
+
+```scss
+:root {
+  --gap: 1.5rem;
+}
+
+@tidy gap var(--gap);
+
+span {
+  margin-left: calc(tidy-var(gap) * -1);
+}
+```
+
 ## Prevent Unwanted Media Queries
 
 The `tidy-offset-[left|right]` properties output a media query, which can complicate things if you plan to override the offset value.
