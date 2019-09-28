@@ -32,7 +32,7 @@ The caveat being that, because the `tidy-offset()` functions only output the flu
 }
 ```
 
-**TIP:** Alternatively, you can append the declaration with `!tidy` and Tidy Columns will declare the `-full()` version of the function for you.
+**0.4.1-beta:** Alternatively, you can append the declaration with `!tidy` and Tidy Columns will declare the `-full()` version of the function for you.
 
 ```scss
 .container {

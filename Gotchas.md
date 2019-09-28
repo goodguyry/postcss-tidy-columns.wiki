@@ -16,7 +16,7 @@ body {
 ## Handling Declarations Across Specs
 
 If the same span or offset is used across configured breakpoints, either:
-1. Append the declaration with `!tidy`
+1. Append the declaration with `!tidy` (**new in 0.4.1-beta**)
 2. Redeclare the values in a media query for the breakpoint at which the columns spec changes
 
 **Note**: When compiling from Sass, you're required to escape the `!` in the `!tidy` rule: `\!tidy`

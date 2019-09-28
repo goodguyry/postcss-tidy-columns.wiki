@@ -6,6 +6,8 @@
 
 ## Redeclare Declarations Across Specs with `!tidy`
 
+**New in 0.4.1-beta**
+
 If the same span or offset is used across configured breakpoints, the declaration must be redeclared within a media query for the breakpoint at which the columns spec changes. This is to ensure the ouput `calc()` function is using the correct option values.
 
 However, rather than manually redeclaring the declaration, appending the declaration with `!tidy` will tell Tidy Columns to redeclare it for you.
