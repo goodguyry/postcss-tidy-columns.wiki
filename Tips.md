@@ -62,7 +62,7 @@ tidyColumns({
     '64rem': {
       columns: 12,
       /* 
-       * The plugin will only use this configuratin's `siteMax` option if a 
+       * The plugin will only use this configuration's `siteMax` option if a 
        * given CSS rule is within a media query that is equal or greater than 
        * the parent object's `breakpoints` key (min-width: 64rem)
        */
