@@ -2,6 +2,7 @@
 - [Handling Declarations Across Specs](#handling-declarations-across-specs)
 - [Configuration Breakpoints Caveats](#configuration-breakpoints-caveats)
 - [Offsetting an nth child](#offsetting-an-nth-child)
+- [Using a CSS Custom Property as a tidy-* property value](#using-a-css-custom-property-as-a-tidy--property-value)
 
 ## Accounting for scrollbars in IE
 
